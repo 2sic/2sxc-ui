@@ -80,8 +80,8 @@ export class RenderButton extends RenderPart {
     // set color - new in 10.27
     this.processColorRules(btnSafe, rule, ctx, divTag);
 
-    // add tippy new 15.04
-    btnSafe.getTippy(ctx, btnLink);
+    // Attach the button's optional floating note.
+    btnSafe.attachNote(ctx, btnLink);
 
     return cl.return(btnLink);
   }

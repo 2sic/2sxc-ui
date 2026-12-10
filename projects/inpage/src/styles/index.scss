@@ -15,7 +15,4 @@
 @include meta.load-css("icons.scss");
 @include meta.load-css("popup.scss");
 @include meta.load-css("toolbars.scss");
-
-@import "tippy.js/dist/tippy.css";
-@import "tippy.js/themes/light.css";
-@include meta.load-css("tippy.scss");
+@include meta.load-css("floating-note.scss");

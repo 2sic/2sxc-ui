@@ -56,7 +56,7 @@ export class ButtonWithContext {
   /** Method which determines if it should be shown or not */
   getShowCondition = () => this.#getBestValue(def => def.showCondition, true) as boolean;
 
-  getTippy = (context: ContextCompleteWithButton, tag: HTMLElement) => this.button.definition.tippy?.(context, tag);
+  attachNote = (context: ContextCompleteWithButton, tag: HTMLElement) => this.button.definition.attachNote?.(context, tag);
 
   /** The title of this button which will usually be i18n keys */
   getTitle = () => this.#getBestValue(def => def.title, 'unknown-title');

@@ -1,0 +1,131 @@
+// Preserves the previous toolbar-note appearance so the engine swap is visually neutral.
+.sxc-floating-note {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow:
+    0 0 20px 4px rgba(154, 161, 177, 0.15),
+    0 4px 80px -8px rgba(36, 40, 47, 0.25),
+    0 4px 4px -2px rgba(91, 94, 105, 0.15);
+  color: #26323d;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: min(350px, calc(100vw - 10px));
+  opacity: 0;
+  outline: 0;
+  pointer-events: none;
+  position: absolute;
+  transition-duration: 250ms;
+  transition-property: transform, visibility, opacity;
+  visibility: hidden;
+  white-space: normal;
+  width: max-content;
+  z-index: 9999;
+
+  &[data-state="open"] {
+    opacity: 1;
+    transition-duration: 300ms;
+    visibility: visible;
+  }
+
+  &[data-interactive="true"] {
+    pointer-events: auto;
+  }
+
+  &__content {
+    padding: 5px 9px;
+    position: relative;
+    z-index: 1;
+
+    a {
+      color: #3fa5e2;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__buttons {
+    padding-bottom: 5px;
+    text-align: center;
+  }
+
+  &__button {
+    border: 1px solid #002753;
+    border-radius: 8px;
+    padding: 5px;
+
+    &--primary {
+      background: #002753;
+      color: #fff !important;
+    }
+
+    &:hover,
+    &--primary:hover {
+      background: #3fa5e2;
+      border-color: #3fa5e2;
+      color: #fff;
+      text-decoration: none !important;
+    }
+  }
+
+  &__arrow {
+    color: #fff;
+    height: 16px;
+    position: absolute;
+    width: 16px;
+
+    &::before {
+      border-color: transparent;
+      border-style: solid;
+      content: "";
+      position: absolute;
+    }
+  }
+
+  &[data-placement^="top"] > &__arrow {
+    bottom: 0;
+
+    &::before {
+      border-top-color: currentColor;
+      border-width: 8px 8px 0;
+      bottom: -7px;
+      left: 0;
+      transform-origin: center top;
+    }
+  }
+
+  &[data-placement^="bottom"] > &__arrow {
+    top: 0;
+
+    &::before {
+      border-bottom-color: currentColor;
+      border-width: 0 8px 8px;
+      left: 0;
+      top: -7px;
+      transform-origin: center bottom;
+    }
+  }
+
+  &[data-placement^="left"] > &__arrow {
+    right: 0;
+
+    &::before {
+      border-left-color: currentColor;
+      border-width: 8px 0 8px 8px;
+      right: -7px;
+      transform-origin: center left;
+    }
+  }
+
+  &[data-placement^="right"] > &__arrow {
+    left: 0;
+
+    &::before {
+      border-right-color: currentColor;
+      border-width: 8px 8px 8px 0;
+      left: -7px;
+      transform-origin: center right;
+    }
+  }
+}

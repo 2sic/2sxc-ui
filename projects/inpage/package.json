@@ -12,11 +12,11 @@
     "test": "vitest"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
     "i18next": "^26.3.6",
     "i18next-http-backend": "^4.0.1",
     "loc-i18next": "^0.1.6",
-    "shake.js": "git+https://github.com/alexgibson/shake.js.git",
-    "tippy.js": "^6.3.7"
+    "shake.js": "git+https://github.com/alexgibson/shake.js.git"
   },
   "devDependencies": {
     "@2sic.com/2sxc-typings": "^14.7.3",

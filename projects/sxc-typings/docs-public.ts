@@ -80,10 +80,9 @@ declare class ButtonDefinition {
      */
     color?: ButtonPropGen<string | undefined>;
     /**
-     * The tippy which could be supplied per button - new for `info`
-     * v15.04
+     * Attach the configured floating note to this button.
      */
-    tippy?: (context: ContextCompleteWithButton, tag: HTMLElement) => void;
+    attachNote?: (context: ContextCompleteWithButton, tag: HTMLElement) => void;
     /**
      * Additional! parameters which are used to RUN the command.
      * So it's not used when preparing a toolbar button, but only when executing
