@@ -88,6 +88,7 @@ body.sc-tb-show-all [sxc-toolbar-hover] .sc-menu {
 .sc-menu a div {
   width: 28px !important;
   height: 28px !important;
+  position: relative;
   // line-height: 28px !important;
   background: $inpage-btn-bg;
   border: 2px solid white;
@@ -163,6 +164,40 @@ body.sc-tb-show-all [sxc-toolbar-hover] .sc-menu {
   margin-left: auto;
   margin-right: auto;
   vertical-align: text-bottom;
+}
+
+/* #dual-icon: Small action indicator without changing the primary icon. */
+.sc-menu a div .sc-tb-icon-action {
+  position: absolute;
+  right: -2px;
+  bottom: -4px;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
+  background-size: 28px 28px;
+  background-position: right bottom;
+  border-radius: 50%;
+  color: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sc-menu a div .sc-tb-icon-action i,
+.sc-menu a div .sc-tb-icon-action i::before {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 10px;
+}
+
+.sc-menu a div .sc-tb-icon-action svg {
+  position: static;
+  width: 10px;
+  height: 10px;
 }
 
 /* All Menu SVG rules */
