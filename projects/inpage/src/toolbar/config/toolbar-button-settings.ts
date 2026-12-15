@@ -6,6 +6,8 @@ import { Note } from './Note';
  */
 export interface ToolbarButtonSettings {
   icon?: string;
+  /** #dual-icon: Show the command icon on custom-icon buttons; enabled by default. */
+  showActionIcon?: boolean;
   class?: string;
   color?: string;
   show?: boolean;

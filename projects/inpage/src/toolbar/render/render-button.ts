@@ -74,7 +74,23 @@ export class RenderButton extends RenderPart {
     this.setTitle(rule, btnLink, btnSafe);
 
     const divTag = document.createElement("div");
-    divTag.appendChild(this.iconTag(btnSafe, rule));
+    const icon = rule?.ui?.icon || btnSafe.getIcon() || '';
+    divTag.appendChild(this.iconTag(icon));
+
+    // #dual-icon: Only custom icons get a second indicator showing the original command,
+    // for example a custom content-type icon with a small edit icon.
+    const defaultIcon = btnSafe.getDefaultIcon();
+    const hasCustomIcon = defaultIcon && icon !== defaultIcon;
+    const showActionIcon = rule?.ui?.showActionIcon !== false;
+
+    if (hasCustomIcon && showActionIcon) {
+      const actionIcon = document.createElement("span");
+
+      actionIcon.classList.add("sc-tb-icon-action");
+      actionIcon.setAttribute("aria-hidden", "true");
+      actionIcon.appendChild(this.iconTag(defaultIcon));
+      divTag.appendChild(actionIcon);
+    }
     btnLink.appendChild(divTag);
 
     // set color - new in 10.27
@@ -159,9 +175,8 @@ export class RenderButton extends RenderPart {
     )}, event);`;
   }
 
-  private iconTag(btn: ButtonWithContext, rule?: BuildRule | null): HTMLElement {
+  private iconTag(icon: string): HTMLElement {
     const callLog = this.log.call("iconTag");
-    const icon = rule?.ui?.icon || btn.getIcon() || '';
     if (icon.indexOf("<svg") > -1) {
       // Temporary dom element
       const symbol = document.createElement("template");
