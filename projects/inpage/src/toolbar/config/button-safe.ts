@@ -42,7 +42,8 @@ export class ButtonWithContext {
   getIcon = () => this.#getBestValue(def => def.icon, '');
 
   /** #dual-icon: The command's original icon, before toolbar or button overrides. */
-  getDefaultIcon = () => getVal(this.context, this.button.command.commandDef?.buttonDefaults.icon, '');
+  // Note 2dm: probably not necessary, in the end it does the same as getIcon()
+  // getDefaultIcon = () => getVal(this.context, this.button.command.commandDef?.buttonDefaults.icon, '');
 
   /** Determine if it should use the inline window, always a function */
   getInlineWindow = () => this.#getBestValue(def => def.inlineWindow, false) as boolean;
