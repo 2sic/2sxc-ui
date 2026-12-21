@@ -74,7 +74,35 @@ export class RenderButton extends RenderPart {
     this.setTitle(rule, btnLink, btnSafe);
 
     const divTag = document.createElement("div");
-    divTag.appendChild(this.iconTag(btnSafe, rule));
+    
+    const ui = rule?.ui;
+    const customIcon = ui?.icon // Priority 1: icon on rule UI
+      || ui?.icons?.['main'];   // Priority 2: main icon in icons object
+    const icon = customIcon  // Priority 1 & 2: custom icon
+      || btnSafe.getIcon()   // Priority 3: icon from button definition itself, value or function
+      || '';
+    divTag.appendChild(this.iconTag(icon));
+
+    // Also check if we have a custom action icon or `false` to explicitly hide it
+    const customActionIcon = ui?.icons?.['action'];
+    // debug
+    // console.log("icon main:", ui?.icons);
+    // console.log("icon action:", ui?.icons?.['action']);
+
+    // #dual-icon
+    // if not explicitly disabled and we do have either a custom icon or action,
+    // then add it in the corner
+    if (customActionIcon !== 'false' && (!!customIcon || !!customActionIcon)) {
+      // Only custom icons get a second indicator showing the original command,
+      // for example a custom content-type icon with a small edit icon.
+      const actionIconSvg = customActionIcon ?? btnSafe.getIcon(); // btnSafe.getDefaultIcon();
+      const actionIcon = document.createElement("span");
+
+      actionIcon.classList.add("sc-tb-icon-action");
+      actionIcon.setAttribute("aria-hidden", "true");
+      actionIcon.appendChild(this.iconTag(actionIconSvg));
+      divTag.appendChild(actionIcon);
+    }
     btnLink.appendChild(divTag);
 
     // set color - new in 10.27
@@ -159,9 +187,8 @@ export class RenderButton extends RenderPart {
     )}, event);`;
   }
 
-  private iconTag(btn: ButtonWithContext, rule?: BuildRule | null): HTMLElement {
+  private iconTag(icon: string): HTMLElement {
     const callLog = this.log.call("iconTag");
-    const icon = rule?.ui?.icon || btn.getIcon() || '';
     if (icon.indexOf("<svg") > -1) {
       // Temporary dom element
       const symbol = document.createElement("template");
