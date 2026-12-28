@@ -23,6 +23,14 @@ $theme: mat.m2-define-light-theme(
 // my guess is we have a lot of trash included, but I'm not sure how to reduce it efficiently
 @include mat.all-component-themes($theme);
 
+// Keep loading indicators aligned with the 2sxc v20 brand colors.
+// Angular Material's M2 cyan primary otherwise makes spinners teal.
+@include mat.progress-spinner-overrides(
+  (
+    active-indicator-color: #85283b,
+  )
+);
+
 // 2sxc v20 Gradient (Main Color)
 .sxc-gradient {
   background: linear-gradient(
