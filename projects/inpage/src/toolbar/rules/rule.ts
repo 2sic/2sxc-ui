@@ -6,6 +6,7 @@ import { TemplateConstants } from '../templates';
 import { BuildSteps } from './build-steps';
 import { ProcessedParams } from './rule-params-helper';
 import { RuleLoadTools } from './rule-load-tools';
+import { log } from 'console';
 
 /**
  * Contains a rule how to add/modify a toolbar.
@@ -203,6 +204,14 @@ export class BuildRule extends HasLog {
     if (forKey !== BuildSteps.settings && forKey !== BuildSteps.toolbar)
       if (typeof parts.show === 'string')
         (parts as Record<string, TypeValue>).show = parts.show === 'true';
+
+    // #dual-icon: 2026-12-17 2dm - patch in deeper keys with many icons
+    // It's hacky for now, but in future we could rework it when dictionary merging works properly in the backend.
+    const iconsPrefix = 'icons:';
+    const icons = RuleParamsHelper.extractSubKeys(parts, iconsPrefix, this.log);
+    if (icons)
+      (parts as Record<string, TypeValue>).icons = icons as any;
+    
     this.ui = parts;
     return l.return(this.ui, 'button rules');
   }

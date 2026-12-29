@@ -40,7 +40,6 @@ export class RuleParamsHelper {
     const filters = RuleParamsHelper.extractSubKeys(params, filterPrefix, log);
     if (filters)
       params.filters = filters;
-
     const formParams = RuleParamsHelper.extractSubKeys(params, formPrefix, log);
     if (formParams)
       params.form = formParams;
@@ -105,7 +104,7 @@ export class RuleParamsHelper {
 
 
   /** Do special processing on all prefill:Field=Value rules */
-  private static extractSubKeys(params: RuleParams, prefix: string, log: Log): Record<string, TypeValue> {
+  public static extractSubKeys(params: Record<string, string>, prefix: string, log: Log): Record<string, TypeValue> {
     const cl = log.call('processSubMultiKeys');
 
     // only load special prefills if we don't already have a prefill
