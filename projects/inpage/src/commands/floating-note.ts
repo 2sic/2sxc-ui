@@ -12,6 +12,7 @@ import type { Note } from '../toolbar/config/Note';
 const hideDuration = 250;
 
 let noteId = 0;
+let activeNote: { owner: symbol; closeImmediately: () => void } | undefined;
 
 /**
  * Floating UI proof of concept for toolbar notes.
@@ -21,6 +22,8 @@ let noteId = 0;
 export function attachFloatingNote(reference: HTMLElement, note: Note): void {
   const interactive = !!note.interactive || !!note.links?.length;
   const id = `sxc-floating-note-${++noteId}`;
+  const owner = Symbol(id);
+  const hasExplicitAriaLabel = reference.hasAttribute('aria-label');
   let floating: HTMLElement | undefined;
   let arrowElement: HTMLElement | undefined;
   let stopAutoUpdate: (() => void) | undefined;
@@ -36,6 +39,16 @@ export function attachFloatingNote(reference: HTMLElement, note: Note): void {
 
   const clearTimer = (timer: ReturnType<typeof setTimeout> | undefined) => {
     if (timer != null) clearTimeout(timer);
+  };
+
+  // A translated title may be added after the button and note are initialized.
+  // Move it to the accessible label before opening so the browser cannot display
+  // its native tooltip alongside the Floating UI note.
+  const suppressNativeTitle = () => {
+    const title = reference.getAttribute('title');
+    if (!title) return;
+    if (!hasExplicitAriaLabel) reference.setAttribute('aria-label', title);
+    reference.removeAttribute('title');
   };
 
   // Toolbar group changes hide their old buttons with display:none. Such a button is
@@ -105,6 +118,7 @@ export function attachFloatingNote(reference: HTMLElement, note: Note): void {
     floating?.remove();
     floating = undefined;
     arrowElement = undefined;
+    if (activeNote?.owner === owner) activeNote = undefined;
   };
 
   const close = (immediate = false) => {
@@ -249,6 +263,10 @@ export function attachFloatingNote(reference: HTMLElement, note: Note): void {
   };
 
   const open = () => {
+    suppressNativeTitle();
+    if (activeNote?.owner !== owner) activeNote?.closeImmediately();
+    activeNote = { owner, closeImmediately: () => close(true) };
+
     clearTimer(hideTimer);
     clearTimer(removeTimer);
     hideTimer = undefined;
@@ -258,13 +276,14 @@ export function attachFloatingNote(reference: HTMLElement, note: Note): void {
     if (!element.isConnected) document.body.append(element);
     if (!stopReferenceObserver) {
       const observer = new MutationObserver(() => {
+        suppressNativeTitle();
         if (!referenceHasLayout()) close(true);
       });
       observer.observe(reference.ownerDocument.documentElement, {
         attributes: true,
         childList: true,
         subtree: true,
-        attributeFilter: ['class', 'hidden', 'style'],
+        attributeFilter: ['class', 'hidden', 'style', 'title'],
       });
       stopReferenceObserver = () => observer.disconnect();
     }
@@ -298,6 +317,7 @@ export function attachFloatingNote(reference: HTMLElement, note: Note): void {
   };
 
   const scheduleShow = () => {
+    suppressNativeTitle();
     clearTimer(showTimer);
     clearTimer(hideTimer);
     const delay = note.delay ?? 0;

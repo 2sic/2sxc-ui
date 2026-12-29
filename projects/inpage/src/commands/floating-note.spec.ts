@@ -66,6 +66,47 @@ describe('Floating toolbar note PoC', () => {
     }));
   });
 
+  test('suppresses a translated native title while preserving an accessible label', async () => {
+    const reference = document.createElement('button');
+    document.body.append(reference);
+    attachFloatingNote(reference, { note: 'Floating note' } as Note);
+
+    // i18n assigns the title after toolbar rendering and note initialization.
+    reference.setAttribute('title', 'Translated button title');
+    reference.dispatchEvent(new MouseEvent('mouseenter'));
+    await vi.runAllTimersAsync();
+
+    expect(reference.hasAttribute('title')).toBe(false);
+    expect(reference.getAttribute('aria-label')).toBe('Translated button title');
+    expect(document.querySelector('.sxc-floating-note')?.textContent).toBe('Floating note');
+
+    reference.setAttribute('title', 'Updated translated title');
+    await Promise.resolve();
+    expect(reference.hasAttribute('title')).toBe(false);
+    expect(reference.getAttribute('aria-label')).toBe('Updated translated title');
+  });
+
+  test('keeps only one floating note when moving directly between buttons', async () => {
+    const first = document.createElement('button');
+    const second = document.createElement('button');
+    document.body.append(first, second);
+    attachFloatingNote(first, { note: 'First note' } as Note);
+    attachFloatingNote(second, { note: 'Second note' } as Note);
+
+    first.dispatchEvent(new MouseEvent('mouseenter'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(document.querySelectorAll('.sxc-floating-note')).toHaveLength(1);
+
+    // The first note may still be in its fade-out period when the second opens.
+    first.dispatchEvent(new MouseEvent('mouseleave'));
+    second.dispatchEvent(new MouseEvent('mouseenter'));
+    await vi.advanceTimersByTimeAsync(0);
+
+    const notes = document.querySelectorAll('.sxc-floating-note');
+    expect(notes).toHaveLength(1);
+    expect(notes[0].textContent).toBe('Second note');
+  });
+
   test('renders interactive links as DOM nodes and preserves note styling', async () => {
     const reference = document.createElement('button');
     document.body.append(reference);

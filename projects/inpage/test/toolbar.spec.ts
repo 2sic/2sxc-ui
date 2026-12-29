@@ -2,7 +2,7 @@ import { expect, test, describe } from 'vitest';
 import { CommandNames } from "../../$2sxc/src/cms/command-names";
 import { CommandParams } from "../../$2sxc/src/cms/command-params";
 import { TypeValue } from "../../core/plumbing/type-value";
-import { Commands } from "../src/commands/commands";
+import { Commands } from "../src/commands";
 import { BtnCmdHelpers, createCmdWithParams } from "../src/toolbar/config/button-command";
 
 const testCommand = "TestCommand" as CommandNames;
