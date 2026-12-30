@@ -35,7 +35,7 @@ export const Debug = {
     commandInfo: false,
     ToolbarConfigLoaderV10: false,
     RuleManager: false,
-    CommandTippy: false,
+    CommandFloatingNote: false,
     [QuickEClipboardLogId]: false,
     'Rnd.Rndrer': false,
     'QDl.IfBrig': false,

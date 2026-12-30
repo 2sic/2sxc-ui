@@ -61,11 +61,8 @@ export class ButtonDefinition {
    */
   color?: ButtonPropGen<string | undefined>;
 
-  /**
-   * The tippy which could be supplied per button - new for `info`
-   * v15.04
-   */
-  tippy?: (context: ContextCompleteWithButton, tag: HTMLElement) => void;
+  /** Attach the configured floating note to this button. */
+  attachNote?: (context: ContextCompleteWithButton, tag: HTMLElement) => void;
 
   /**
    * Additional! parameters which are used to RUN the command.
